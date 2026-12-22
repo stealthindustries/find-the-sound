@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Find The Sound",
+  "version": "1.0.0",
+  "description": "Glowing border on the tab that is playing sound, plus shortcuts to jump to it or silence everything.",
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Jump to the tab playing sound",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png" }
+  },
+  "commands": {
+    "jump": {
+      "suggested_key": { "default": "Ctrl+Shift+9", "mac": "Command+Shift+9" },
+      "description": "Jump to the tab playing sound (again = next one)",
+      "global": true
+    },
+    "silence": {
+      "suggested_key": { "default": "Ctrl+Shift+0", "mac": "Command+Shift+0" },
+      "description": "Mute every noisy tab (again = unmute them)",
+      "global": true
+    }
+  }
+}
